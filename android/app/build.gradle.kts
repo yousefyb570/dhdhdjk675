@@ -1,14 +1,13 @@
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    // يجب أن يأتي بلجن فلاتر بعد بلجن الأندرويد والكوتلن
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
     namespace = "com.example.drop_download"
-    compileSdk = 35
-    ndkVersion = "27.0.12077973"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -23,7 +22,7 @@ android {
     defaultConfig {
         applicationId = "com.example.drop_download"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
@@ -48,7 +47,6 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     implementation("androidx.multidex:multidex:2.0.1")
 
-    // مكتبات التورنت
     implementation("org.libtorrent4j:libtorrent4j:2.1.0-35")
     implementation("org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-35")
     implementation("org.libtorrent4j:libtorrent4j-android-arm:2.1.0-35")

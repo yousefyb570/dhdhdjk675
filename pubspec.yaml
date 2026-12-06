@@ -1,0 +1,32 @@
+name: drop_download
+description: Next-Gen Smart Browser & Multi-Threaded Download Manager.
+publish_to: 'none'
+version: 8.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_inappwebview: ^6.1.5
+  path_provider: ^2.1.5
+  permission_handler: ^11.4.0
+  google_fonts: ^6.3.3
+  flutter_local_notifications: ^18.0.1
+  open_filex: ^4.7.0
+  share_plus: ^10.1.4
+  shared_preferences: ^2.3.3
+  video_player: ^2.9.2
+  google_mobile_ads: ^9.2.0
+  connectivity_plus: ^6.1.5
+  crypto: ^3.0.6
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

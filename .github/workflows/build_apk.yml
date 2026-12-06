@@ -1,42 +1,51 @@
-name: Build Drop Download Pro APK
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-      - run: |
-          if [ ! -f "android/gradlew" ]; then
-            flutter create --org com.example --project-name drop_download .
-          fi
+plugins {
+    id("com.android.application")
+    id("kotlin-android")
+    id("dev.flutter.flutter-gradle-plugin")
+}
 
-          # تحميل المكتبات وإصلاح proguard في مكتبة المتصفح
-          flutter pub get
-          find /home/runner/.pub-cache -name "build.gradle" -exec sed -i 's/proguard-android.txt/proguard-android-optimize.txt/g' {} +
+android {
+    namespace = "com.example.drop_download"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
-          # شبكة أمان: تعطيل فحص lint الحرج (ما بيأثر على الـ APK)
-          mkdir -p ~/.gradle/init.d
-          cat > ~/.gradle/init.d/skip-lint.gradle <<'EOF2'
-          allprojects {
-              tasks.configureEach { task ->
-                  if (task.name.startsWith("lintVital")) task.enabled = false
-              }
-          }
-          EOF2
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
+    }
 
-          # بناء ملف الـ APK النهائي
-          flutter build apk --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Drop-Download-Pro-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17.toString()
+    }
+
+    defaultConfig {
+        applicationId = "com.example.drop_download"
+        minSdk = 21
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        multiDexEnabled = true
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    implementation("androidx.multidex:multidex:2.0.1")
+    implementation("org.libtorrent4j:libtorrent4j:2.1.0-35")
+    implementation("org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-35")
+    implementation("org.libtorrent4j:libtorrent4j-android-arm:2.1.0-35")
+    implementation("org.libtorrent4j:libtorrent4j-android-x86_64:2.1.0-35")
+}
+
+flutter {
+    source = "../.."
+}

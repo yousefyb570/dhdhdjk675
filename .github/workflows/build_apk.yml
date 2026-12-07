@@ -21,6 +21,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Gradle & Cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -37,12 +40,10 @@ jobs:
       - name: Get Flutter dependencies
         run: flutter pub get
 
-      - name: Patch outdated plugins & repositories for AGP 9.0
+      - name: Patch outdated plugins & add Maven mirrors
         run: |
           find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle" -exec sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" {} +
-          if ! grep -q "mavenCentral()" android/settings.gradle.kts; then
-            sed -i 's/google()/google()\n        mavenCentral()/g' android/settings.gradle.kts
-          fi
+          sed -i 's|mavenCentral()|mavenCentral()\n        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }|g' android/settings.gradle.kts
 
       - name: Build APK
         run: flutter build apk --release --no-tree-shake-icons

@@ -52,11 +52,11 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     implementation("androidx.multidex:multidex:2.0.1")
 
-    // المكتبة الصحيحة التي يعتمد عليها TorrentBridge.kt (com.frostwire.jlibtorrent)
-    implementation("com.frostwire:jlibtorrent:2.0.12.7")
-    implementation("com.frostwire:jlibtorrent-android-arm64:2.0.12.7")
-    implementation("com.frostwire:jlibtorrent-android-arm:2.0.12.7")
-    implementation("com.frostwire:jlibtorrent-android-x86_64:2.0.12.7")
+    // مكتبات التورنت بالإصدار الرسمي المتوفر على Maven Central
+    implementation("com.frostwire:jlibtorrent:2.0.12-35")
+    implementation("com.frostwire:jlibtorrent-android-arm64:2.0.12-35")
+    implementation("com.frostwire:jlibtorrent-android-arm:2.0.12-35")
+    implementation("com.frostwire:jlibtorrent-android-x86_64:2.0.12-35")
 }
 
 flutter {

@@ -37,6 +37,10 @@ jobs:
       - name: Get Flutter dependencies
         run: flutter pub get
 
+      - name: Patch outdated plugins for AGP 9.0 compatibility
+        run: |
+          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle" -exec sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" {} +
+
       - name: Build APK
         run: flutter build apk --release --no-tree-shake-icons
 
